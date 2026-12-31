@@ -6,6 +6,7 @@ from PyQt5.QtGui import QTextCursor
 from PyQt5.QtWidgets import QMessageBox
 from PyQt5.QtCore import QTimer
 from random import randrange
+from scores import score_message
 
 try:
 	_fromUtf8 = QtCore.QString.fromUtf8
@@ -215,8 +216,10 @@ class MyWindowClass(QtWidgets.QMainWindow, form_class):
 			self.timer.stop()
 			self.net_wpm=self.gross_wpm-(self.wrong_char1/5)
 			self.show_message('TIME\'S UP!!!','Time\'s up. Press OK to see your final SCORE!!!')
-			self.show_message('SCORE','Accuracy	:	%d\n\nWPM	:	%d' %(self.acc,self.net_wpm))
+			directory = QtCore.QStandardPaths.writableLocation(QtCore.QStandardPaths.AppLocalDataLocation)
+			self.show_message('SCORE', score_message(directory, self.net_wpm, self.acc))
 
 app = QtWidgets.QApplication(sys.argv)
+app.setApplicationName('SwiftTyper')
 myWindow = MyWindowClass()
 sys.exit(app.exec_())
