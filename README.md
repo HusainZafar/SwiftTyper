@@ -3,6 +3,8 @@
 SwiftTyper tests your typing speed in real time, displaying other stats like words per minute and accuracy. The final result is displayed at the end.
 The program was created using PyQt and Qt designer.
 
+The final score dialog shows your three best runs, ranked by WPM and then by accuracy. SwiftTyper saves these results in `scores.db` in your local application data directory.
+
 Instructions to run the program:
 
 ```
